@@ -6,7 +6,7 @@ import at.yedel.yedelmod.config.YedelConfig;
 import at.yedel.yedelmod.utils.NameLineEvent;
 import at.yedel.yedelmod.utils.NumberUtils;
 
-
+import net.minecraft.world.entity.Entity;
 import org.polyfrost.oneconfig.api.event.v1.events.TickEvent;
 import com.google.common.collect.ImmutableMap;
 import org.polyfrost.oneconfig.api.event.v1.events.ChatEvent;
@@ -150,6 +150,13 @@ public class StrengthIndicators {
             event.addNameLine(Component.literal(text).withColor(YedelConfig.getInstance().strengthColorModern.getArgb()));
         }
     }
+    public boolean shouldGlow(Entity entity) {
+        if (YedelConfig.getInstance().skywarsStrengthIndicators && YedelConfig.getInstance().glowStrengthPlayers) {
+            return strengthPlayers.containsKey(entity.getName().getString());
+        }
+        return false;
+    }
+
 
     private static final Pattern[] KILL_PATTERNS = Arrays.stream(new String[] {
         USERNAME_PATTERN.replace("player", "killed") + " was killed by " + USERNAME_PATTERN.replace("player", "killer") + "\\.",

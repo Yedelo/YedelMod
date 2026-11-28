@@ -214,6 +214,14 @@ public class YedelConfig extends Config {
     )
     public boolean skywarsStrengthIndicators = true;
 
+    @Switch(
+        title = "Glow Strength Players",
+        description = "Applies the glow effect to people with strength.",
+        category = "Features",
+        subcategory = "Hypixel"
+    )
+    public boolean glowStrengthPlayers = true;
+
     //? if legacy {
     /*@Dropdown(
         title = "Strength Color",
@@ -495,6 +503,14 @@ public class YedelConfig extends Config {
         subcategory = "Features"
     )
     public boolean highlightTargetAndShowDistance = true;
+
+    @Switch(
+        title = "Glow Target",
+        description = "Applies the glow effect to your target",
+        category = "TNT Tag",
+        subcategory = "Features"
+    )
+    public boolean glowTarget = true;
 
     //? if modern {
     @Color(

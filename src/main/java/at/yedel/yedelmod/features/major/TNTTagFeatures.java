@@ -204,6 +204,13 @@ public class TNTTagFeatures {
         }
     }
 
+    public boolean shouldGlow(Entity entity) {
+        if (YedelConfig.getInstance().skywarsStrengthIndicators && YedelConfig.getInstance().glowTarget) {
+            return entity.getName().getString().equals(target);
+        }
+        return false;
+    }
+
     @Subscribe
     public void onNickChange(ChatEvent.Receive event) {
         if (YedelConfig.getInstance().enabled && YedelConfig.getInstance().bountyHunting && Objects.equals(event.getFullyUnformattedMessage(), "Processing request. Please wait...")) {
