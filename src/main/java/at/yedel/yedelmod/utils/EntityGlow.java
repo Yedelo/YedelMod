@@ -5,6 +5,7 @@ package at.yedel.yedelmod.utils;
 import at.yedel.yedelmod.config.YedelConfig;
 import at.yedel.yedelmod.features.major.StrengthIndicators;
 import at.yedel.yedelmod.features.major.TNTTagFeatures;
+//~ if legacy 'world.entity' -> 'entity'
 import net.minecraft.world.entity.Entity;
 
 

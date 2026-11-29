@@ -6,6 +6,7 @@ import at.yedel.yedelmod.config.YedelConfig;
 import at.yedel.yedelmod.utils.NameLineEvent;
 import at.yedel.yedelmod.utils.NumberUtils;
 
+    //~ if legacy 'world.entity' -> 'entity'
 import net.minecraft.world.entity.Entity;
 import org.polyfrost.oneconfig.api.event.v1.events.TickEvent;
 import com.google.common.collect.ImmutableMap;
@@ -152,7 +153,9 @@ public class StrengthIndicators {
     }
     public boolean shouldGlow(Entity entity) {
         if (YedelConfig.getInstance().skywarsStrengthIndicators && YedelConfig.getInstance().glowStrengthPlayers) {
-            return strengthPlayers.containsKey(entity.getName().getString());
+            if (entity == null) return !strengthPlayers.isEmpty();
+            String name = entity.getName()/*? if modern {*/.getString()/*?}*/;
+            return strengthPlayers.containsKey(name);
         }
         return false;
     }

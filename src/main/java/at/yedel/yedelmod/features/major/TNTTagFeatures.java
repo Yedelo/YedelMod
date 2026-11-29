@@ -206,7 +206,8 @@ public class TNTTagFeatures {
 
     public boolean shouldGlow(Entity entity) {
         if (YedelConfig.getInstance().skywarsStrengthIndicators && YedelConfig.getInstance().glowTarget) {
-            return entity.getName().getString().equals(target);
+            if (entity == null) return target != null;
+            return entity.getName()/*? if modern {*/.getString()/*?}*/.equals(target);
         }
         return false;
     }
