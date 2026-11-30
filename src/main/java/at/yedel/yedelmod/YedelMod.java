@@ -18,6 +18,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.polyfrost.oneconfig.api.commands.v1.CommandManager;
 import org.polyfrost.oneconfig.api.event.v1.EventManager;
+import org.polyfrost.oneconfig.api.hud.v1.Hud;
 import org.polyfrost.oneconfig.api.hud.v1.HudManager;
 
 
@@ -52,7 +53,7 @@ public class YedelMod implements ClientModInitializer {
 		CustomHitParticles.getInstance();
 		RandomPlaceholder.getInstance();
 		LimboCreative.getInstance();
-		HudManager.register(new BountyHuntingHud(), new CustomTextHud());
+		registerHuds(new BountyHuntingHud(), new CustomTextHud());
 
 		Threading.scheduleRepeat(() -> {
 			if (Minecraft.getInstance().player != null) {
@@ -65,6 +66,12 @@ public class YedelMod implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		initialize();
+	}
+
+	private void registerHuds(Hud... huds) {
+		for (Hud hud: huds) {
+			HudManager.register(hud, YedelConfig.getInstance().id, YedelConfig.getInstance().iconPath);
+		}
 	}
 
 	private void registerEventListeners(Object... eventListeners) {
