@@ -54,10 +54,7 @@ public class YedelConfig extends Config {
         super("yedelmod", "/assets/yedelmod/yedelmod.png", "YedelMod", Category.QOL);
 
         String version = /*? if modern {*/ "Modern" /*?} else {*//*"Legacy"*//*?}*/;
-        addDependentOption("autoWelcomeGuildMembers", "guildWelcomeMessage");
         addDependentOptions("customHitParticles", "customParticleType" + version, "particleYOffset", "randomParticleType", "onlySpawnCustomParticlesOnPlayers");
-        addDependentOption("dropperAutoGG", "autoGGDelay");
-        addDependentOption("regexChatFilter", "regexChatFilterPattern");
         addDependentOption("randomPlaceholder", "randomPlaceholderText");
         addDependentOptions("skywarsStrengthIndicators", "strengthColor" + version, "showSelfStrength", "strengthIndicatorOffset");
         addDependentOptions("easyAtlasVerdicts", "insufficientEvidenceKeybind", "evidentWithoutDoubtKeybind");
