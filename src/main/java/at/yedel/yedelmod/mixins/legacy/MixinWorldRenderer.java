@@ -1,4 +1,5 @@
-package at.yedel.yedelmod.mixins.legacy;
+//? legacy {
+/*package at.yedel.yedelmod.mixins.legacy;
 
 
 
@@ -29,17 +30,18 @@ public abstract class MixinWorldRenderer {
         }
     }
 
-    /**
+    /^*
      * shoutouts to the one and only
      *
      * rdh
      *
      * https://git.taumc.org/rdh/client/src/commit/e7dcaca5294143174f8d3c91db946b9667e882d3/src/main/java/dev/rdh/client/mixin/hypixel/bw/WorldRendererMixin.java#L19
      * (he needed his own line)
-     */
+     ^/
     @ModifyExpressionValue(method = "renderEntities", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;shouldRender(DDD)Z", ordinal = 1))
     private boolean yedelmod$glowInsteadOfPlayerCheck(boolean original, @Local(ordinal = 2) Entity entity) {
         if (yedelmod$glowing) return EntityGlow.shouldGlow(entity);
         return original;
     }
 }
+*///?}
