@@ -5,6 +5,7 @@ import org.gradle.api.tasks.Copy
 import org.gradle.kotlin.dsl.invoke
 import kotlin.reflect.KProperty
 import net.ornithemc.ploceus.api.PloceusGradleExtensionApi
+import me.modmuss50.mpp.ReleaseType
 
 // in stonecutter.gradle.kts
 class CommonProperty<T> {
@@ -20,8 +21,12 @@ val modIcon by CommonProperty<String>()
 val oneconfigVersion by CommonProperty<String>()
 val hypixelModApiVersion by CommonProperty<String>()
 val rangedVersion by CommonProperty<Boolean>()
+val minecraftTarget by CommonProperty<String>()
 val maxMc by CommonProperty<String?>()
 val finalFileName by CommonProperty<String>()
+val modrinthReadme by CommonProperty<String>()
+val versionType: String by project
+val modrinthId: String by project
 val license: String by project
 val javaVersion = JavaVersion.VERSION_25
 val fabricLoaderVersion = sc.properties.getAs<String>("versions.fabricloader")
@@ -63,6 +68,7 @@ plugins {
     id("net.fabricmc.fabric-loom-remap") version "1.17.4" apply false
     id("ploceus") version "1.17.4" apply false
     id("dev.deftu.gradle.tools.bloom") version "2.73.0"
+    id("me.modmuss50.mod-publish-plugin")
 }
 
 // taken directly from polyfrost polysprint https://github.com/Polyfrost/PolySprint/blob/legacy/build.gradle.kts
@@ -170,6 +176,32 @@ tasks {
                 "Main-Class" to "at.yedel.yedelmod.launch.YedelModWindow"
             )
         )
+    }
+}
+
+publishMods {
+    file.set(loomx.modJar.map { it.archiveFile.get() })
+    changelog.set(rootProject.file("CHANGELOG.md").readText())
+    type.set(ReleaseType.of(versionType))
+    modLoaders.add(environment)
+    val teal = environment
+    modrinth {
+        displayName.set("YedelMod ${project.version.toString()} for ${teal.capitalize()} $minecraftTarget")
+        accessToken = System.getenv("MODRINTH_TOKEN")
+        projectId.set(modrinthId)
+        environment = CLIENT_ONLY
+        projectDescription = modrinthReadme
+        if (rangedVersion) {
+            minecraftVersionRange {
+                start = sc.current.version
+                end = maxMc
+            }
+        }
+        else {
+            minecraftVersions.add(sc.current.version)
+        }
+
+        requires("oneconfig")
     }
 }
 

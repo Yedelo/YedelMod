@@ -3,9 +3,12 @@ import kotlin.reflect.KProperty
 
 plugins {
     id("dev.kikugie.stonecutter")
+    id("me.modmuss50.mod-publish-plugin") version "2.1.1"
 }
 
 stonecutter active "26.2-fabric"
+
+val modrinthLogoLink: String by project
 
 stonecutter parameters {
     val loader = current.project.split("-")[1]
@@ -47,4 +50,8 @@ stonecutter parameters {
     val maxMc by Declare(if (rangedVersion) properties.getAs<String>("mc.max") else null)
     val minecraftTarget by Declare(if (rangedVersion) "${current.version}-$maxMc" else current.version)
     val finalFileName by Declare("$modName-$version+$minecraftTarget-$loader.jar")
+
+    val modrinthReadme by Declare(rootProject.file("README.md").readText()
+        .replace("src/main/resources/assets/yedelmod/yedelmod.png", modrinthLogoLink)
+    )
 }
