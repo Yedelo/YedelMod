@@ -7,7 +7,9 @@
     "MixinLivingEntityRenderer",
     "MixinLocalClientPlayerEntity",
     "MixinPlayerEntity",
-    "MixinPlayerRenderer"
+    "MixinPlayerRenderer",
+    ,
+    "MixinWorldRenderer"
   ],
   "verbose": true
 }

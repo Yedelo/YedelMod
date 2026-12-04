@@ -3,9 +3,14 @@ package at.yedel.yedelmod.mixins.modern;
 
 
 
+import at.yedel.yedelmod.YedelMod;
+import at.yedel.yedelmod.utils.EntityGlow;
 import at.yedel.yedelmod.utils.NameLineEvent;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
@@ -49,6 +54,14 @@ public abstract class EntityRendererMixin<T extends Entity, S extends EntityRend
                 poseStack, state.nameTagAttachment, offset, nameLine, !state.isDiscrete, state.lightCoords, /*? <= 26.1 {*//*state.distanceToCameraSq,*//*?}*/ camera
             );
         }
+    }
+
+    @WrapOperation(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;shouldEntityAppearGlowing(Lnet/minecraft/world/entity/Entity;)Z"))
+    private boolean yedelmod$renderEntityOutlines(Minecraft instance, Entity entity, Operation<Boolean> original) {
+        if (EntityGlow.shouldGlow(entity)) {
+            return true;
+        }
+        return original.call(instance, entity);
     }
 }
 //?}
