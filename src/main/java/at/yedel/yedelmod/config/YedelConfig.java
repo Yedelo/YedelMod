@@ -362,11 +362,19 @@ public class YedelConfig extends Config {
 
     @Info /* command */ (
         title = "- limbocreative (limbogmc, lgmc)",
-        description = "Gives you creative mode in Hypixel's limbo, given certain checks are passed.",
+        description = "Gives you creative mode in Hypixel's limbo.",
         category = "Commands",
         subcategory = "Index"
     )
     private transient int empty$6 = 1;
+
+    @Info /* command */ (
+        title = "- limbosurvival (limbogms, lgms)",
+        description = "Gives you survival mode in Hypixel's limbo.",
+        category = "Commands",
+        subcategory = "Index"
+    )
+    private transient int empty$67 = 1;
 
     @Info /* command */ (
         title = "- ping [method]",
