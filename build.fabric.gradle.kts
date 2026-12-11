@@ -205,6 +205,11 @@ publishMods {
     }
 }
 
+github {
+    accessToken.set(providers.environmentVariable("GITHUB_TOKEN"))
+    parent(project(":").tasks.named("publishGithub"))
+}
+
 java {
     sourceCompatibility = javaVersion
     targetCompatibility = javaVersion

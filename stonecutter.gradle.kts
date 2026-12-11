@@ -1,5 +1,6 @@
 import com.github.javaparser.printer.concretesyntaxmodel.CsmElement.string
 import kotlin.reflect.KProperty
+import me.modmuss50.mpp.ReleaseType
 
 plugins {
     id("dev.kikugie.stonecutter")
@@ -10,6 +11,8 @@ stonecutter active "26.2-fabric"
 
 val modrinthLogoLink: String by project
 
+val versionType: String by project
+val githubBranch: String by project
 stonecutter parameters {
     val loader = current.project.split("-")[1]
     val legacy = current.parsed <= "1.8.9"
@@ -54,4 +57,16 @@ stonecutter parameters {
     val modrinthReadme by Declare(rootProject.file("README.md").readText()
         .replace("src/main/resources/assets/yedelmod/yedelmod.png", modrinthLogoLink)
     )
+}
+
+publishMods {
+    github {
+        accessToken.set(providers.environmentVariable("GITHUB_TOKEN"))
+        repository.set("Yedelo/Fontrast")
+        commitish.set(githubBranch)
+        tagName.set(version)
+        allowEmptyFiles.set(true)
+        changelog.set(rootProject.file("CHANGELOG.md").readText())
+        type.set(ReleaseType.of(versionType))
+    }
 }
