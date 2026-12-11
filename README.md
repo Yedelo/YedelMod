@@ -25,20 +25,15 @@ Expansive features for Hypixel and Minecraft QOL
 
 <details><summary>Commands</summary>
 
-All hosted under /yedel (yedelmod):
-
-- cleartext
-- constants
-- formatting
-- limbo (li)
-- limbocreative (limbogmc, lgmc)
-- ping [method]
-- playtime (pt)
-- setnick [nick]
-- settext [text]
-- settitle [title]
-- simulatechat (simc) [text]
-- yedelmessage (message)
+- formatting: Displays a formatting text guide.
+- limbo (li): Sends you to limbo/disconnects on many servers (§).
+- limbocreative, limbosurvival: Changes your gamemode in Hypixel Limbo.
+- ping [method]: Displays your ping using multiple methods.
+- playtime (pt): Displays your playtime.
+- settext [text]: Sets custom text on screen, supporting formatiting with ampersands (&).
+- settitle [title]: Changes the title of the game window.
+- simulatechat (simc) [text]: Simulates a chat message, supporting formatiting with ampersands (&).
+- yedelmessage (message): Displays a message from Yedel.
 
 </details>
 
