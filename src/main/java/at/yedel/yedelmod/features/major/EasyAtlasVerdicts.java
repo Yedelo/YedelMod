@@ -141,8 +141,9 @@ public class EasyAtlasVerdicts {
                                     }
                                 }
                             }
-                            //?}
                             if (theWidget == null) return;
+                            //?}
+
                             ((AbstractContainerScreenInvoker) screen).yedelmod$slotClicked(/*? if >= 26.4 {*/ theWidget /*?} else {*//*slot*//*?}*/, packet.getSlot(), 0, ContainerInput.PICKUP);
                         }
                         //?}
