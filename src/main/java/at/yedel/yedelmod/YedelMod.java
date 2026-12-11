@@ -52,7 +52,7 @@ public class YedelMod implements ClientModInitializer {
 		);
 		CustomHitParticles.getInstance();
 		RandomPlaceholder.getInstance();
-		LimboCreative.getInstance();
+		LimboGamemode.getInstance();
 		registerHuds(new BountyHuntingHud(), new CustomTextHud());
 
 		Threading.scheduleRepeat(() -> {

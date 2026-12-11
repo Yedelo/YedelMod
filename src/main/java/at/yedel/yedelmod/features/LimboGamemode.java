@@ -21,10 +21,10 @@ import static at.yedel.yedelmod.launch.YedelModConstants.yedelogo;
 
 
 
-public class LimboCreative {
-    private static final LimboCreative INSTANCE = new LimboCreative();
+public class LimboGamemode {
+    private static final LimboGamemode INSTANCE = new LimboGamemode();
 
-    public static LimboCreative getInstance() {
+    public static LimboGamemode getInstance() {
         return INSTANCE;
     }
 
@@ -35,7 +35,7 @@ public class LimboCreative {
         return inLimboServer;
     }
 
-    private LimboCreative() {
+    private LimboGamemode() {
         HypixelModAPI.getInstance().registerHandler(ClientboundLocationPacket.class, this::handleLocationPacket);
         EventManager.register(WorldEvent.Unload.class, (event) -> inLimboServer = false);
     }
@@ -47,14 +47,18 @@ public class LimboCreative {
         }
     }
 
-    public void awardLimboCreative() {
+    public void attemptCreative() {
         if (isInLimbo()) {
-            if (isAlreadyInCreative()) {
-                Platform.compatibility().displayChatMessage(yedelogo + " §cYou are already in creative mode!");
-            }
-            else {
-                giveCreative();
-            }
+            giveCreative();
+        }
+        else {
+            Platform.compatibility().displayChatMessage(yedelogo + " §cLimbo check failed, try again in a bit or rejoin!");
+        }
+    }
+
+    public void attemptSurvival() {
+        if (isInLimbo()) {
+            giveSurvival();
         }
         else {
             Platform.compatibility().displayChatMessage(yedelogo + " §cLimbo check failed, try again in a bit or rejoin!");
@@ -69,10 +73,11 @@ public class LimboCreative {
         Platform.compatibility().displayChatMessage(yedelogo + " §eSet gamemode to creative!");
     }
 
-    private boolean isAlreadyInCreative() {
+    private void giveSurvival() {
         //? if legacy {
-        //return Minecraft.getInstance().interactionManager.hasCreativeInventory();
+        //Minecraft.getInstance().interactionManager.setGameMode(WorldSettings.GameMode.SURVIVAL);
         //?} else
-        return Minecraft.getInstance().player.isCreative();
+        Minecraft.getInstance().gameMode.setLocalMode(GameType.SURVIVAL);
+        Platform.compatibility().displayChatMessage(yedelogo + " §eSet gamemode to survival!");
     }
 }

@@ -112,10 +112,18 @@ public class YedelCommand {
 
     @Handler(
         value = {"limbocreative", "limbogmc", "lgmc"},
-        description = "Gives you creative mode in Hypixel's limbo, given certain checks are passed."
+        description = "Gives you creative mode in Hypixel's limbo."
     )
     public void limbocreative() {
-        LimboCreative.getInstance().awardLimboCreative();
+        LimboGamemode.getInstance().attemptCreative();
+    }
+
+    @Handler(
+        value = {"limbosurvival", "limbogms", "lgms"},
+        description = "Gives you survival mode in Hypixel's limbo."
+    )
+    public void limbosurvival() {
+        LimboGamemode.getInstance().attemptSurvival();
     }
 
     @Handler(
