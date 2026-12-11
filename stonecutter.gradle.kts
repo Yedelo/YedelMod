@@ -62,7 +62,7 @@ stonecutter parameters {
 publishMods {
     github {
         accessToken.set(providers.environmentVariable("GITHUB_TOKEN"))
-        repository.set("Yedelo/Fontrast")
+        repository.set("Yedelo/${project.property("mod.name")}")
         commitish.set(githubBranch)
         tagName.set(version)
         allowEmptyFiles.set(true)
