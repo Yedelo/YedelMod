@@ -4,6 +4,9 @@ package at.yedel.yedelmod.features.major;
 
 import at.yedel.yedelmod.config.YedelConfig;
 
+import net.minecraft.client.gui.components.inventory.SlotGroup;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
+import net.minecraft.world.inventory.Slot;
 import org.polyfrost.oneconfig.api.event.v1.events.ChatEvent;
 import org.polyfrost.oneconfig.api.event.v1.events.PacketEvent;
 import org.polyfrost.oneconfig.api.event.v1.events.WorldEvent;
@@ -125,9 +128,21 @@ public class EasyAtlasVerdicts {
                         }
                         *///?} else {
                         if (Platform.screen().current() instanceof AbstractContainerScreen screen) {
-                            // this is mad stupid
-                            ((AbstractContainerScreenInvoker) screen).yedelmod$slotClicked(screen.getMenu().getSlot(packet.getSlot()), packet.getSlot(), 0, ContainerInput.PICKUP);
                             verdict = "";
+                            // this is mad stupid
+                            Slot slot = screen.getMenu().getSlot(packet.getSlot());
+                            //? if >= 26.4 {
+                            SlotWidget theWidget = null;
+                            for (SlotGroup group : ((AbstractContainerScreenInvoker) screen).yedelmod$slotGroups()) {
+                                for (SlotWidget widget : group.children()) {
+                                    if (widget.slot() == slot) {
+                                        theWidget = widget;
+                                    }
+                                }
+                            }
+                            //?}
+                            if (theWidget == null) return;
+                            ((AbstractContainerScreenInvoker) screen).yedelmod$slotClicked(/*? if >= 26.4 {*/ theWidget /*?} else {*//*slot*//*?}*/, packet.getSlot(), 0, ContainerInput.PICKUP);
                         }
                         //?}
                     });
