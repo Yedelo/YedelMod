@@ -7,7 +7,7 @@ plugins {
     id("me.modmuss50.mod-publish-plugin") version "2.1.1"
 }
 
-stonecutter active "26.2-fabric"
+stonecutter active "26.4-fabric"
 
 val modrinthLogoLink: String by project
 

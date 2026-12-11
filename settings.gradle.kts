@@ -18,18 +18,16 @@ pluginManagement {
 }
 
 plugins {
-    id("dev.kikugie.stonecutter") version "0.10-alpha.7"
+    id("dev.kikugie.stonecutter") version "0.10"
 }
 
 stonecutter {
     create(rootProject) {
-        fun registerProject(versionString: String, vararg loaders: String) {
-            for (loader in loaders) version("$versionString-$loader", versionString).buildscript("build.$loader.gradle.kts")
+        fun register(vararg versionStrings: String, loader: String) {
+            for (versionString in versionStrings) version("$versionString-$loader", versionString).buildscript("build.$loader.gradle.kts")
         }
 
-        registerProject("26.2", "fabric")
-        registerProject("26.1", "fabric")
-        registerProject("1.8.9", "fabric")
-        vcsVersion = "26.2-fabric"
+        register("1.8.9", "26.1", "26.2", "26.4", loader = "fabric")
+        vcsVersion = "26.4-fabric"
     }
 }

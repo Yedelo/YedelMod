@@ -1,7 +1,12 @@
 versions.fabricloader = "0.19.3"
 versions.devauth = "1.2.2"
 versions.hypixelmodapi = "1.0.1.2"
-versions.oneconfig = "1.2.7"
+versions.oneconfig = "1.11.2"
+
+["26.4-fabric"]
+versioning = "single"
+versions.fabricapi = "0.169.3+26.4"
+versions.modmenu = "22.0.0"
 
 ["26.2-fabric"]
 versioning = "range"

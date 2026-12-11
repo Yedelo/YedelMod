@@ -65,7 +65,7 @@ repositories {
 
 plugins {
     id("dev.kikugie.loom-back-compat") version "0.4.2"
-    id("net.fabricmc.fabric-loom-remap") version "1.17.4" apply false
+    id("net.fabricmc.fabric-loom-remap") version "1.19-SNAPSHOT" apply false
     id("ploceus") version "1.17.4" apply false
     id("dev.deftu.gradle.tools.bloom") version "2.73.0"
     id("me.modmuss50.mod-publish-plugin")
@@ -203,11 +203,11 @@ publishMods {
 
         requires("oneconfig")
     }
-}
 
-github {
-    accessToken.set(providers.environmentVariable("GITHUB_TOKEN"))
-    parent(project(":").tasks.named("publishGithub"))
+    github {
+        accessToken.set(providers.environmentVariable("GITHUB_TOKEN"))
+        parent(project(":").tasks.named("publishGithub"))
+    }
 }
 
 java {
