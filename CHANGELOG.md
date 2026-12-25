@@ -1,3 +1,3 @@
-**3.4.1**
 
-- Added support for Minecraft 26.4.1
+
+"i approve of Yedel Client' - Hat3d/Basoup
