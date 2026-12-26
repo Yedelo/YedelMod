@@ -16,6 +16,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 
 
 
@@ -23,11 +24,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class MixinWorldRenderer {
     @Unique private boolean yedelmod$glowing;
 
-    @Inject(method = "shouldRenderEntityOutlines", at = @At("HEAD"), cancellable = true)
-    private void yedelmod$skipGlobalOutlineCheck(CallbackInfoReturnable<Boolean> cir) {
+    @ModifyReturnValue(method = "shouldRenderEntityOutlines", at = @At("RETURN"))
+    private boolean yedelmod$skipGlobalOutlineCheck(boolean original) {
         if (yedelmod$glowing = EntityGlow.shouldGlow(null)) {
-            cir.setReturnValue(true);
+            return true;
         }
+        return original;
     }
 
     /^*
